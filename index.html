@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoldSecure | Premium Gold Pawn Management Solutions</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-gold: #D4AF37;
+      --dark-gold: #B8860B;
+      --light-gold: #F5E8AA;
+      --primary-blue: #1E3A5F;
+      --secondary-blue: #2F4F7F;
+      --light-blue: #7BB9E9;
+      --light-bg: #F8F6F0;
+      --dark-bg: #111827;
+      --text-dark: #2D3748;
+      --text-light: #718096;
+      --white: #FFFFFF;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --border-radius: 8px;
+      --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --box-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--light-bg);
+      line-height: 1.6;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    /* Navigation */
+    .navbar {
+      background-color: var(--white);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-blue) !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-brand i {
+      color: var(--primary-gold);
+      margin-right: 8px;
+    }
+
+    .navbar-brand span {
+      color: var(--primary-gold);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--text-dark) !important;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-gold) !important;
+    }
+
+    .nav-link.active {
+      color: var(--primary-gold) !important;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      background-color: var(--primary-gold);
+      bottom: 0;
+      left: 20%;
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(rgba(30, 58, 95, 0.85), rgba(30, 58, 95, 0.9)), url('/images/gold1.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 100px 0 120px;
+      text-align: center;
+    }
+
+    .hero-section h1 {
+      color: var(--white);
+      font-size: 3.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-gold {
+      background-color: var(--primary-gold);
+      border-color: var(--primary-gold);
+      color: var(--primary-blue);
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: var(--border-radius);
+      transition: all 0.3s;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--dark-gold);
+      border-color: var(--dark-gold);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: var(--box-shadow-lg);
+    }
+
+    .btn-outline-gold {
+      background-color: transparent;
+      border: 2px solid var(--primary-gold);
+      color: var(--primary-gold);
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: var(--border-radius);
+      transition: all 0.3s;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: var(--primary-gold);
+      color: var(--primary-blue);
+      transform: translateY(-3px);
+      box-shadow: var(--box-shadow-lg);
+    }
+
+    /* Section Styling */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-gold);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 1rem auto 0;
+    }
+
+    /* Services */
+    .services-section {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      height: 100%;
+      box-shadow: var(--box-shadow);
+      transition: all 0.3s;
+      border-top: 4px solid var(--primary-gold);
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--box-shadow-lg);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--primary-gold);
+      margin-bottom: 1.5rem;
+      background-color: rgba(212, 175, 55, 0.1);
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      border-radius: 50%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Featured Products */
+    .products-section {
+      padding: 80px 0;
+      background-color: var(--light-bg);
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: all 0.3s;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--box-shadow-lg);
+    }
+
+    .product-img {
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .product-card .card-body {
+      padding: 1.5rem;
+    }
+
+    .product-card .card-title {
+      color: var(--primary-blue);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+
+    .about-content {
+      padding-right: 2rem;
+    }
+
+    .about-image {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow-lg);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+    }
+
+    .mission-card {
+      background-color: rgba(212, 175, 55, 0.1);
+      border-left: 4px solid var(--primary-gold);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      padding: 80px 0;
+      background: linear-gradient(rgba(30, 58, 95, 0.9), rgba(30, 58, 95, 0.95)), url('/images/gold6.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 80px 0;
+      background-color: var(--light-bg);
+    }
+
+    .contact-info-card {
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      box-shadow: var(--box-shadow);
+      height: 100%;
+      border-left: 4px solid var(--primary-gold);
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      color: var(--primary-gold);
+      margin-right: 1rem;
+      width: 40px;
+    }
+
+    .form-control {
+      padding: 0.75rem 1rem;
+      border-radius: var(--border-radius);
+      border: 1px solid #E2E8F0;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-gold);
+      box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 0 20px;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-logo i {
+      color: var(--primary-gold);
+      margin-right: 8px;
+    }
+
+    .footer-logo span {
+      color: var(--primary-gold);
+    }
+
+    .footer-links h5 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-links h5:after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 2px;
+      background-color: var(--primary-gold);
+      bottom: 0;
+      left: 0;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links ul li a {
+      color: #CBD5E0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links ul li a:hover {
+      color: var(--primary-gold);
+      padding-left: 5px;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: var(--white);
+      margin-right: 10px;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background-color: var(--primary-gold);
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #A0AEC0;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+      }
+
+      .about-content {
+        padding-right: 0;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-gem"></i>Gold<span>Secure</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Our Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#products">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact Us</a>
+          </li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <a class="btn btn-gold" href="#contact">
+              <i class="fas fa-phone-alt me-2"></i>Get Instant Cash
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <h1>Secure Gold Pawn Management Solutions</h1>
+          <p>Get instant cash loans against your gold with transparent valuation, secure storage, and flexible repayment
+            options. Trusted by thousands of customers across Sri Lanka.</p>
+          <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+            <a href="#services" class="btn btn-gold btn-lg">
+              <i class="fas fa-hand-holding-usd me-2"></i>Our Services
+            </a>
+            <a href="#contact" class="btn btn-outline-gold btn-lg">
+              <i class="fas fa-calculator me-2"></i>Calculate Loan Value
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Premium Services</h2>
+        <p>Secure, transparent, and customer-friendly gold pawn services designed to meet your financial needs</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-ring"></i>
+            </div>
+            <h4>Gold Pawn Services</h4>
+            <p>Quick and reliable loans against gold jewelry with fair valuation based on current market rates.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h4>Instant Cash Facilities</h4>
+            <p>Get instant cash with minimal documentation and our fast approval process without delays.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-balance-scale"></i>
+            </div>
+            <h4>Fair Gold Valuation</h4>
+            <p>Careful evaluation by experienced professionals ensuring maximum value with complete transparency.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>Secure Gold Storage</h4>
+            <p>All pawned gold stored safely under high-security conditions with complete protection until redemption.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h4>Flexible Repayment</h4>
+            <p>Customizable repayment plans to suit your financial situation for stress-free gold redemption.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-percentage"></i>
+            </div>
+            <h4>Low Interest Rates</h4>
+            <p>Competitive interest rates designed to offer affordable financial support to our valued customers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="products-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Featured Gold Services</h2>
+        <p>Premium gold pawn services offering maximum value, security, and transparency for your financial needs</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <img src="/images/gold5.jpg" class="product-img" alt="Gold Jewelry">
+            <div class="card-body">
+              <h5 class="card-title">Gold Jewelry Pawn</h5>
+              <p class="card-text">Pawn services for necklaces, bangles, rings, and bracelets with high-value loans and
+                fair evaluations.</p>
+              <a href="#contact" class="btn btn-gold w-100">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <img src="/images/gold4.jpg" class="product-img" alt="Gold Coins">
+            <div class="card-body">
+              <h5 class="card-title">Gold Coins & Bars</h5>
+              <p class="card-text">Pawn or sell gold coins and bars with accurate weight measurements and competitive
+                market prices.</p>
+              <a href="#contact" class="btn btn-gold w-100">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <img src="/images/gold7..jpg" class="product-img" alt="Instant Cash">
+            <div class="card-body">
+              <h5 class="card-title">Instant Cash for Gold</h5>
+              <p class="card-text">Quick cash solutions for your gold without delays or complicated procedures.</p>
+              <a href="#contact" class="btn btn-gold w-100">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <img src="/images/gold8.jpg" class="product-img" alt="Secure Storage">
+            <div class="card-body">
+              <h5 class="card-title">Secure Storage Solutions</h5>
+              <p class="card-text">Modern, secure storage system ensuring complete peace of mind for your valuables.</p>
+              <a href="#contact" class="btn btn-gold w-100">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="about-content">
+            <div class="section-title text-start">
+              <h2>About GoldSecure System</h2>
+              <div class="mt-3"></div>
+            </div>
+            <p class="lead">Modern, fast, and reliable management solution for gold pawn businesses.</p>
+            <p>GoldSecure Management System simplifies and organizes daily pawn operations with accuracy, security, and
+              efficiency. Manage transactions, customer records, gold details, loans, and payments in one centralized
+              platform.</p>
+
+            <div class="mission-card">
+              <h5><i class="fas fa-bullseye text-primary-gold me-2"></i>Our Mission</h5>
+              <p class="mb-0">To provide gold pawn businesses with a fast, secure, modern management system that
+                enhances efficiency and supports long-term success.</p>
+            </div>
+
+            <div class="mission-card">
+              <h5><i class="fas fa-star text-primary-gold me-2"></i>Why Choose Us</h5>
+              <ul class="list-unstyled mb-0">
+                <li><i class="fas fa-check-circle text-success me-2"></i>User-friendly and easy-to-use system</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Accurate and reliable data management</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Secure handling of customer data</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Time-saving and efficient operations</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Designed to support business growth</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-image">
+            <img src="/images/gold2.jpg" alt="GoldSecure System">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="section-title">
+        <h2 style="color: var(--white);">Our Achievements</h2>
+        <p style="color: rgba(255, 255, 255, 0.8);">Trusted by thousands of customers across Sri Lanka</p>
+      </div>
+
+      <div class="row text-center">
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">250+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">250+</div>
+            <div class="stat-label">Gold Products</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Certified Experts</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Branch Locations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Get in touch for gold valuation, loan inquiries, or business consultations</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8 mb-4 mb-lg-0">
+          <div class="card border-0 shadow">
+            <div class="card-body p-4 p-md-5">
+              <h4 class="mb-4">Send us a message</h4>
+              <form>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="fullName" class="form-label">Full Name *</label>
+                    <input type="text" class="form-control" id="fullName" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" class="form-control" id="email" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="phone" class="form-label">Phone Number *</label>
+                  <input type="tel" class="form-control" id="phone" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="subject" class="form-label">Subject</label>
+                  <select class="form-select" id="subject">
+                    <option selected>Select a subject</option>
+                    <option value="pawn">Gold Pawn Inquiry</option>
+                    <option value="valuation">Gold Valuation</option>
+                    <option value="loan">Loan Information</option>
+                    <option value="other">Other Inquiry</option>
+                  </select>
+                </div>
+
+                <div class="mb-4">
+                  <label for="message" class="form-label">Message *</label>
+                  <textarea class="form-control" id="message" rows="5"
+                    placeholder="Please provide details about your gold items and requirements" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-gold">
+                  <i class="fas fa-paper-plane me-2"></i>Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="contact-info-card mb-4">
+            <h4 class="mb-4">Contact Information</h4>
+            <div class="d-flex align-items-start mb-4">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h6>Our Location</h6>
+                <p class="mb-0">123 Gold Street, Colombo 05, Sri Lanka</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-4">
+              <div class="contact-icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div>
+                <h6>Phone Number</h6>
+                <p class="mb-0">+94 76 955 2355</p>
+                <p class="mb-0">+94 11 234 5678</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-4">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <h6>Email Address</h6>
+                <p class="mb-0">info@goldsecure.lk</p>
+                <p class="mb-0">support@goldsecure.lk</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <h6>Business Hours</h6>
+                <p class="mb-1">Monday - Friday: 9:00 AM – 6:00 PM</p>
+                <p class="mb-1">Saturday: 9:00 AM – 4:00 PM</p>
+                <p class="mb-0">Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-icons d-flex justify-content-center">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="footer-logo">
+            <i class="fas fa-gem"></i>Gold<span>Secure</span>
+          </div>
+          <p>Your trusted partner for premium gold pawn and management solutions across Sri Lanka. Secure, transparent,
+            and reliable services for all your financial needs.</p>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <div class="footer-links">
+            <h5>Quick Links</h5>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <div class="footer-links">
+            <h5>Our Services</h5>
+            <ul>
+              <li><a href="#services">Gold Pawn Services</a></li>
+              <li><a href="#services">Instant Cash</a></li>
+              <li><a href="#services">Gold Valuation</a></li>
+              <li><a href="#services">Secure Storage</a></li>
+              <li><a href="#services">Flexible Repayment</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-links">
+            <h5>Contact Info</h5>
+            <ul>
+              <li><i class="fas fa-map-marker-alt me-2"></i> Colombo 05, Sri Lanka</li>
+              <li><i class="fas fa-phone me-2"></i> +94 76 955 2355</li>
+              <li><i class="fas fa-envelope me-2"></i> info@goldsecure.lk</li>
+              <li><i class="fas fa-clock me-2"></i> Mon-Fri: 9AM-6PM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2023 GoldSecure Pawn Management System. All rights reserved. | Designed for Sri Lanka's gold pawn
+          industry</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Navbar background on scroll
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 100) {
+        navbar.classList.add('shadow');
+      } else {
+        navbar.classList.remove('shadow');
+      }
+    });
+  </script>
+</body>
+
+</html>
